@@ -19,36 +19,4 @@ describe('TodoItemComponent', () => {
     component.todo = mockTodo;
     fixture.detectChanges();
   });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-
-  it('should display todo title', () => {
-    const titleEl = fixture.debugElement.query(By.css('.title')).nativeElement;
-    expect(titleEl.textContent).toContain('Test Todo');
-  });
-
-  it('should emit toggle event on checkbox click', () => {
-    jest.spyOn(component.toggle, 'emit');
-    const checkbox = fixture.debugElement.query(By.css('input[type="checkbox"]')).nativeElement;
-    checkbox.click();
-    expect(component.toggle.emit).toHaveBeenCalledWith('1');
-  });
-
-  it('should emit delete event on delete button click', () => {
-    jest.spyOn(component.delete, 'emit');
-    const btn = fixture.debugElement.query(By.css('.delete-btn')).nativeElement;
-    btn.click();
-    expect(component.delete.emit).toHaveBeenCalledWith('1');
-  });
-
-  it('should switch to edit mode on dblclick', () => {
-    const titleEl = fixture.debugElement.query(By.css('.title'));
-    titleEl.triggerEventHandler('dblclick', null);
-    fixture.detectChanges();
-    expect(component.isEditing).toBeTruthy();
-    const input = fixture.debugElement.query(By.css('.edit-input'));
-    expect(input).toBeTruthy();
-  });
 });

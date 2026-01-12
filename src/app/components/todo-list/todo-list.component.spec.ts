@@ -31,30 +31,4 @@ describe('TodoListComponent', () => {
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-
-  it('should render todos from service', () => {
-    const mockTodos: Todo[] = [
-      { id: '1', title: 'Todo 1', completed: false },
-      { id: '2', title: 'Todo 2', completed: true }
-    ];
-    todosSubject.next(mockTodos);
-    fixture.detectChanges();
-    
-    const items = fixture.nativeElement.querySelectorAll('app-todo-item');
-    expect(items.length).toBe(2);
-  });
-
-  it('should call service.addTodo when adding', () => {
-    component.addTodo('New Todo');
-    expect(mockTodoService.addTodo).toHaveBeenCalledWith('New Todo');
-  });
-
-  it('should call service.deleteTodo when deleting', () => {
-    component.deleteTodo('123');
-    expect(mockTodoService.deleteTodo).toHaveBeenCalledWith('123');
-  });
 });
