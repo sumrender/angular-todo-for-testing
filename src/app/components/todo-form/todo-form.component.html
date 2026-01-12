@@ -1,0 +1,9 @@
+<div class="todo-form">
+  <input 
+    type="text" 
+    placeholder="What needs to be done?" 
+    [(ngModel)]="title" 
+    (keyup.enter)="onSubmit()"
+  />
+  <button (click)="onSubmit()" [disabled]="!title.trim()">Add</button>
+</div>

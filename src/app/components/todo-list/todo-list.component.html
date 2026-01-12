@@ -1,0 +1,17 @@
+<div class="todo-list-container">
+  <h1>My Todos</h1>
+  <app-todo-form (add)="addTodo($event)"></app-todo-form>
+  
+  <div class="list">
+    <app-todo-item 
+      *ngFor="let todo of todos$ | async" 
+      [todo]="todo"
+      (toggle)="toggleTodo($event)"
+      (delete)="deleteTodo($event)"
+      (update)="updateTodo($event)"
+    ></app-todo-item>
+    <div *ngIf="(todos$ | async)?.length === 0" class="empty-state">
+      No todos yet! Add some above.
+    </div>
+  </div>
+</div>

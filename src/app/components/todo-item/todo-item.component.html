@@ -1,0 +1,20 @@
+<div class="todo-item" [class.completed]="todo.completed">
+  <input type="checkbox" [checked]="todo.completed" (change)="onToggle()" />
+
+  <ng-container *ngIf="!isEditing; else editMode">
+    <span class="title" (dblclick)="startEdit()">{{ todo.title }}</span>
+    <button (click)="startEdit()">Edit</button>
+    <button (click)="onDelete()" class="delete-btn">Delete</button>
+  </ng-container>
+
+  <ng-template #editMode>
+    <input
+      [(ngModel)]="editedTitle"
+      (keyup.enter)="saveEdit()"
+      (keyup.escape)="cancelEdit()"
+      class="edit-input"
+    />
+    <button (click)="saveEdit()">Save</button>
+    <button (click)="cancelEdit()">Cancel</button>
+  </ng-template>
+</div>

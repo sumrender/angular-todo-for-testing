@@ -1,0 +1,29 @@
+.todo-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  gap: 10px;
+}
+
+.todo-item.completed .title {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.title {
+  flex: 1;
+  cursor: pointer;
+}
+
+.delete-btn {
+  color: red;
+  background: white;
+  border: 1px solid red;
+  border-radius: 4px;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 5px;
+}
